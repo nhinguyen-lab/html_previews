@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Royal Match · Snake in the Rock</title>
+<style>body{margin:0;background:#a369fc;color:white;font:16px system-ui;text-align:center}</style>
+</head><body>
+<script>
+  // Pages serves .html as UTF-8. Decode the unmodified standalone export with its own charset.
+  fetch('./royal_match_346_snake_in_the_rock_v3.bin?v=bf2331586f1a')
+    .then(response => {
+      if (!response.ok) throw new Error(response.statusText)
+      return response.arrayBuffer()
+    })
+    .then(bytes => {
+      const html = new TextDecoder('windows-1252').decode(bytes)
+      document.open()
+      document.write(html)
+      document.close()
+    })
+    .catch(() => { document.body.textContent = 'Unable to load the preview. Please refresh.' })
+</script></body></html>
